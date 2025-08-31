@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลือกห้องพัก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-200">
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto-format&fit=crop" alt="Background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-xl text-center w-full max-w-5xl">
+            <h1 id="page-title" class="text-3xl font-bold text-gray-800 mb-6">ตำแหน่งห้องพัก</h1>
+            
+            <!-- Floor Selector -->
+            <div class="flex justify-center items-center mb-6">
+                 <div class="flex items-center space-x-2 bg-gray-100 p-2 rounded-lg shadow-inner">
+                    <svg class="w-6 h-6 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6h1.5m-1.5 3h1.5m-1.5 3h1.5M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                    </svg>
+                    <label for="floor-selector" class="font-semibold text-gray-700">เลือกชั้น:</label>
+                    <select id="floor-selector" class="border-gray-300 rounded-md p-1 font-semibold focus:ring-2 focus:ring-purple-500">
+                        <!-- Options will be added by JavaScript -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Container สำหรับแสดงห้องพัก -->
+            <div id="rooms-container" class="space-y-4">
+                <p class="text-gray-500">กำลังโหลดข้อมูลห้องพัก...</p>
+            </div>
+             
+            <div class="mt-6 pt-4 border-t flex justify-center space-x-4">
+                <div class="flex items-center"><div class="w-4 h-4 bg-red-500 rounded-sm mr-2"></div><span>ว่าง</span></div>
+                <div class="flex items-center"><div class="w-4 h-4 bg-gray-400 rounded-sm mr-2"></div><span>ไม่ว่าง</span></div>
+            </div>
+
+            <div class="mt-6">
+                <a href="Registration.html" class="text-gray-600 hover:text-gray-900 font-semibold transition">← กลับไปเลือกตึก</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:5000';
+        let allRoomsData = []; // เก็บข้อมูลห้องทั้งหมดที่ดึงมาครั้งแรก
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const buildingId = urlParams.get('building');
+
+            if (buildingId) {
+                document.getElementById('page-title').textContent = `ตำแหน่งห้องพัก - ตึก ${buildingId}`;
+                fetchAndDisplayRooms(buildingId);
+            } else {
+                document.getElementById('rooms-container').innerHTML = '<p class="text-red-500">เกิดข้อผิดพลาด: ไม่ได้ระบุตึก</p>';
+            }
+        });
+
+        async function fetchAndDisplayRooms(buildingId) {
+            const floorSelector = document.getElementById('floor-selector');
+            const roomsContainer = document.getElementById('rooms-container');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/rooms?building=${buildingId}`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                
+                allRoomsData = await response.json(); // เก็บข้อมูลไว้ในตัวแปร global
+                
+                if (allRoomsData.length === 0) {
+                    roomsContainer.innerHTML = '<p class="text-gray-500">ไม่พบห้องพักในตึกนี้</p>';
+                    return;
+                }
+
+                // สร้างตัวเลือกชั้นจากข้อมูลที่ได้รับ
+                const floors = [...new Set(allRoomsData.map(room => room.floor))].sort((a, b) => a - b);
+                floorSelector.innerHTML = floors.map(f => `<option value="${f}">ชั้น ${f}</option>`).join('');
+
+                // ฟังก์ชันสำหรับแสดงห้องตามชั้นที่เลือก
+                const renderFloor = (floorNum) => {
+                    roomsContainer.innerHTML = ''; // Clear previous content
+                    
+                    const roomsOnFloor = allRoomsData.filter(room => room.floor == floorNum);
+                    
+                    // *** แก้ไข: แบ่งห้องเป็น 2 แถวเท่าๆ กัน ***
+                    const midpoint = Math.ceil(roomsOnFloor.length / 2);
+                    const upperRooms = roomsOnFloor.slice(0, midpoint);
+                    const lowerRooms = roomsOnFloor.slice(midpoint);
+
+                    const createRoomGrid = (roomList) => {
+                        const gridDiv = document.createElement('div');
+                        // ปรับจำนวนคอลัมน์ตามจำนวนห้องเพื่อให้ดูดี
+                        const cols = Math.max(roomList.length, 4);
+                        gridDiv.className = `grid grid-cols-4 sm:grid-cols-${cols} gap-3`;
+                        
+                        roomList.forEach(room => {
+                            let roomElement;
+                            if (room.status === 'available') {
+                                roomElement = document.createElement('a');
+                                roomElement.href = `Registration.html?room=${room.room_number}`;
+                                roomElement.className = "bg-red-500 text-white p-3 rounded-md shadow-md hover:bg-red-600 transition flex items-center justify-center font-semibold text-sm";
+                            } else {
+                                roomElement = document.createElement('div');
+                                roomElement.className = "bg-gray-400 text-white p-3 rounded-md shadow-inner flex items-center justify-center font-semibold text-sm cursor-not-allowed opacity-75";
+                            }
+                            roomElement.textContent = room.room_number;
+                            gridDiv.appendChild(roomElement);
+                        });
+                        return gridDiv;
+                    };
+
+                    // สร้าง Grid สำหรับห้องแถวบน
+                    if (upperRooms.length > 0) {
+                        roomsContainer.appendChild(createRoomGrid(upperRooms));
+                    }
+
+                    // สร้างทางเดิน
+                    if (upperRooms.length > 0 && lowerRooms.length > 0) {
+                        const walkway = document.createElement('div');
+                        walkway.className = 'bg-blue-500 text-white font-semibold rounded-full my-4 py-3 flex items-center justify-center';
+                        walkway.textContent = 'ทางเดิน';
+                        roomsContainer.appendChild(walkway);
+                    }
+
+                    // สร้าง Grid สำหรับห้องแถวล่าง
+                     if (lowerRooms.length > 0) {
+                        roomsContainer.appendChild(createRoomGrid(lowerRooms));
+                    }
+                };
+
+                // แสดงชั้นแรกเป็นค่าเริ่มต้น
+                if (floors.length > 0) {
+                   renderFloor(floors[0]);
+                }
+
+                // เพิ่ม Event Listener ให้กับตัวเลือกชั้น
+                floorSelector.addEventListener('change', (e) => {
+                    renderFloor(e.target.value);
+                });
+
+            } catch (error) {
+                document.getElementById('rooms-container').innerHTML = `<p class="text-red-500">เกิดข้อผิดพลาดในการเชื่อมต่อ: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+

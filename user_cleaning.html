@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองคิวทำความสะอาด</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-200">
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2070&auto=format&fit=crop" alt="Background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-xl w-full max-w-lg">
+            <div class="text-center mb-8">
+                <span class="bg-gray-800 text-white text-lg font-bold px-3 py-1 rounded-md mr-3">N1</span>
+                <h1 class="text-3xl font-bold text-gray-800 inline-block">ทำความสะอาด</h1>
+            </div>
+            
+            <form id="cleaning-form" class="space-y-6">
+                <div>
+                    <label for="cleaning_type" class="block text-left text-sm font-medium text-gray-700 mb-1">ประเภท</label>
+                    <select id="cleaning_type" name="cleaning_type" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500" required>
+                        <option value="">-- เลือกประเภทการทำความสะอาด --</option>
+                        <option value="standard">ทำความสะอาดมาตรฐาน</option>
+                        <option value="deep_clean">ทำความสะอาดครั้งใหญ่</option>
+                        <option value="balcony">ทำความสะอาดระเบียง</option>
+                    </select>
+                </div>
+                 <div>
+                    <label for="details" class="block text-left text-sm font-medium text-gray-700 mb-1">รายละเอียดเพิ่มเติม</label>
+                    <textarea id="details" name="details" rows="3" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500" placeholder="เช่น เน้นทำความสะอาดห้องน้ำเป็นพิเศษ"></textarea>
+                </div>
+                 <div>
+                    <label for="cleaning_date" class="block text-left text-sm font-medium text-gray-700 mb-1">วันที่สะดวก</label>
+                    <input type="date" id="cleaning_date" name="cleaning_date" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500" required>
+                </div>
+
+                <div id="status-message" class="text-center font-semibold"></div>
+
+                <div>
+                    <button type="submit" class="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300 disabled:bg-gray-400">
+                        จองคิว
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center">
+                <a href="user_menu.html" class="text-gray-600 hover:text-gray-900 font-semibold transition">← กลับไปเมนูหลัก</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:5000';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for date picker to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('cleaning_date').setAttribute('min', today);
+
+            const form = document.getElementById('cleaning-form');
+            form.addEventListener('submit', handleCleaningRequest);
+        });
+
+        async function handleCleaningRequest(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const statusMessage = document.getElementById('status-message');
+            
+            // ดึงข้อมูลผู้ใช้ที่ login อยู่จาก localStorage
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                statusMessage.textContent = 'เกิดข้อผิดพลาด: ไม่พบข้อมูลผู้ใช้';
+                statusMessage.className = 'text-center font-semibold text-red-500';
+                return;
+            }
+
+            const formData = {
+                userId: user.id,
+                roomNumber: user.room_number,
+                cleaningType: form.elements['cleaning_type'].value,
+                details: form.elements['details'].value,
+                requestDate: form.elements['cleaning_date'].value,
+            };
+
+            submitButton.disabled = true;
+            statusMessage.textContent = 'กำลังส่งคำขอ...';
+            statusMessage.className = 'text-center font-semibold text-blue-600';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/cleaning-requests`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData),
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'เกิดข้อผิดพลาดบางอย่าง');
+                }
+
+                statusMessage.textContent = 'ส่งคำขอสำเร็จ! เจ้าหน้าที่จะติดต่อกลับเร็วๆ นี้';
+                statusMessage.className = 'text-center font-semibold text-green-600';
+                form.reset(); // ล้างฟอร์ม
+
+            } catch (error) {
+                statusMessage.textContent = `เกิดข้อผิดพลาด: ${error.message}`;
+                statusMessage.className = 'text-center font-semibold text-red-500';
+            } finally {
+                 // เปิดปุ่มให้ใช้งานได้อีกครั้งหลังจากผ่านไป 2 วินาที
+                setTimeout(() => {
+                    submitButton.disabled = false;
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>

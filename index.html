@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตัวอย่างเว็บไซต์ Dorm Management (ฉบับสมบูรณ์)</title>
+    <!-- 1. Include Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        .preview-section {
+            margin-bottom: 3rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .preview-header {
+            background-color: #1f2937;
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .preview-content {
+            padding: 1.5rem;
+            background-color: #f9fafb;
+        }
+        .main-header {
+            background-color: #dc2626;
+            color: white;
+        }
+        .main-header-bar {
+            background-color: #dc2626;
+            height: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">ตัวอย่างเว็บไซต์ Dorm Management (ฉบับสมบูรณ์)</h1>
+
+        <!-- =================================================================== -->
+        <!-- ส่วนของผู้ใช้งานภายนอก (External User) -->
+        <!-- =================================================================== -->
+        <section class="preview-section">
+            <h2 class="preview-header">ส่วนที่ 1: ผู้ใช้งานภายนอก</h2>
+            <div class="preview-content space-y-8">
+                <!-- 1.1 หน้าเข้าสู่ระบบ -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-center">1.1 หน้าเข้าสู่ระบบ</h3>
+                    <div class="min-h-[60vh] bg-cover bg-center flex items-center justify-center p-4 rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=2070&auto=format&fit=crop')">
+                        <div class="bg-white bg-opacity-50 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-sm">
+                            <div class="flex items-center justify-center mb-4"><img src="https://placehold.co/50x50/1a1a1a/FFFFFF?text=N1" class="h-12 w-12 mr-3"/><span class="font-bold text-2xl text-gray-800">Number One</span></div>
+                            <h3 class="text-3xl font-bold text-center text-gray-900 mb-4">Login</h3>
+                            <form class="space-y-4">
+                                <div><input class="w-full p-3 border rounded-lg" type="email" placeholder="username@gmail.com"></div>
+                                <div><input class="w-full p-3 border rounded-lg" type="password" placeholder="Password"></div>
+                                <button class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 font-bold transition">Sign In</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- 1.2 หน้าลงทะเบียน -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                     <h3 class="font-bold text-lg mb-4 text-center">1.2 หน้าลงทะเบียน</h3>
+                     <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-center mb-6"><img src="https://placehold.co/40x40/1a1a1a/FFFFFF?text=N1" class="h-10 w-10 mr-2"/><span class="font-bold text-xl">Number One</span></div>
+                        <h3 class="text-2xl font-bold text-center mb-6">ลงทะเบียน</h3>
+                        <form class="space-y-4">
+                            <div><label class="block text-sm">ชื่อ-นามสกุล</label><input type="text" class="w-full p-2 border rounded-md"></div>
+                            <div><label class="block text-sm">เบอร์โทรศัพท์</label><input type="text" class="w-full p-2 border rounded-md"></div>
+                            <div><label class="block text-sm">Email</label><input type="email" class="w-full p-2 border rounded-md"></div>
+                            <button class="w-full bg-red-600 text-white py-2 rounded-md hover:bg-red-700">Sign in</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- 1.3 หน้าเลือกตึกและห้อง -->
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                     <h3 class="font-bold text-lg mb-4 text-center">1.3 หน้าเลือกตึกและห้อง</h3>
+                     <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                        <h3 class="text-2xl font-bold mb-4">ตำแหน่งห้องพัก</h3>
+                        <div class="grid grid-cols-7 gap-4">
+                            <div>01</div><div>03</div><div>05</div><div>07</div><div>09</div><div>12</div><div>14</div>
+                            <div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div>
+                            <div>02</div><div>04</div><div>06</div><div>08</div><div>11</div><div>13</div><div></div>
+                            <div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div><div class="bg-red-500 text-white p-4 rounded"></div>
+                        </div>
+                        <h4 class="text-xl font-bold mt-4">ชั้น 1</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- ส่วนของผู้เช่า (Tenant) -->
+        <!-- =================================================================== -->
+        <section class="preview-section">
+            <h2 class="preview-header">ส่วนที่ 2: ผู้เช่า (Tenant)</h2>
+            <div class="preview-content space-y-8">
+                <!-- 2.1 หน้าเมนูหลัก -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-center">2.1 หน้าเมนูหลัก</h3>
+                    <header class="bg-white p-4 flex justify-between items-center shadow-md">
+                        <div class="flex items-center"><img src="https://placehold.co/40x40/1a1a1a/FFFFFF?text=N1" class="h-10 w-10 mr-2"/><span class="font-bold text-xl">Number One</span></div>
+                        <div class="flex items-center space-x-4"><span class="text-sm">profile</span><button class="bg-red-600 text-white px-4 py-2 rounded-md font-semibold">ติดต่อ</button></div>
+                    </header>
+                    <div class="p-8 bg-gray-200">
+                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center text-center"><h3 class="text-xl font-bold mb-2">ค่าห้อง</h3><button class="bg-red-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-600 transition">CLICK →</button></div>
+                            <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center text-center"><h3 class="text-xl font-bold mb-2">จองคิวทำความสะอาด</h3><button class="bg-red-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-600 transition">CLICK →</button></div>
+                            <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center text-center"><h3 class="text-xl font-bold mb-2">จองคิวซ่อมแซม</h3><button class="bg-red-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-600 transition">CLICK →</button></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex flex-col items-center text-center"><h3 class="text-xl font-bold mb-2">ดูพัสดุ</h3><button class="bg-red-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-600 transition">CLICK →</button></div>
+                    </div>
+                </div>
+                <!-- 2.2 หน้าแจ้งซ่อมและสถานะ -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-center">2.2 หน้าแจ้งซ่อมและสถานะ</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-lg shadow-lg">
+                            <div class="main-header p-4 text-center rounded-t-lg"><h3 class="text-xl font-bold">ซ่อมแซม</h3><p class="text-sm">รายละเอียด</p></div>
+                            <div class="main-header-bar"></div>
+                            <form class="space-y-4 p-4">
+                                <input type="text" placeholder="เลขห้อง" class="w-full p-2 border rounded-md"><select class="w-full p-2 border rounded-md"><option>ประเภท</option></select>
+                                <input type="text" placeholder="รายละเอียด" class="w-full p-2 border rounded-md"><input type="date" class="w-full p-2 border rounded-md">
+                                <button class="w-full bg-red-600 text-white py-2 rounded-md hover:bg-red-700">ต่อไป</button>
+                            </form>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                            <div class="main-header p-4 text-center rounded-t-lg"><h3 class="text-xl font-bold">สถานะการแจ้งซ่อม</h3></div>
+                            <div class="main-header-bar"></div>
+                            <div class="p-4"><div class="mt-12 flex flex-col items-center justify-center"><img src="https://placehold.co/120x120/f39c12/ffffff/png?text=..." alt="รออนุมัติ" class="w-28 h-28 mb-6 rounded-full"/><h3 class="text-3xl font-bold text-yellow-500">รออนุมัติ</h3></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- ส่วนของผู้ดูแล (Admin) -->
+        <!-- =================================================================== -->
+        <section class="preview-section">
+            <h2 class="preview-header">ส่วนที่ 3: ผู้ดูแล (Admin)</h2>
+            <div class="preview-content space-y-8">
+                <!-- 3.1 หน้าจัดการค่าห้อง -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-center">3.1 หน้าจัดการค่าห้อง</h3>
+                    <div class="flex bg-white rounded-lg shadow-lg overflow-hidden">
+                        <aside class="w-48 bg-gray-50 p-4 border-r">
+                            <nav class="flex flex-col space-y-2">
+                                <a href="#" class="p-2 rounded hover:bg-red-100">Home</a>
+                                <a href="#" class="p-2 rounded hover:bg-red-100">พัสดุ</a>
+                                <a href="#" class="p-2 rounded hover:bg-red-100">ซ่อมแซม</a>
+                                <a href="#" class="p-2 rounded hover:bg-red-100">แจ้งทำความสะอาด</a>
+                                <a href="#" class="p-2 rounded bg-gray-200 font-bold">ค่าห้อง</a>
+                            </nav>
+                        </aside>
+                        <main class="flex-1">
+                            <header class="main-header p-4 flex justify-between items-center"><h3 class="text-xl font-bold">ชำระค่าห้อง</h3><span>profile</span></header>
+                            <div class="p-6">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left">
+                                        <thead><tr class="border-b bg-gray-50"><th class="p-3">ห้อง</th><th class="p-3">วันที่ชำระ</th><th class="p-3">หลักฐาน</th><th class="p-3">สถานะ</th><th class="p-3">รายละเอียด</th></tr></thead>
+                                        <tbody>
+                                            <tr class="border-b"><td class="p-3">H301</td><td class="p-3">29 Dec 2022</td><td class="p-3">view</td><td class="p-3 text-green-600">ชำระเสร็จสิ้น</td><td class="p-3 text-center">⋮</td></tr>
+                                            <tr class="border-b"><td class="p-3">H302</td><td class="p-3">29 Dec 2022</td><td class="p-3">view</td><td class="p-3 text-red-600">ยังไม่ได้ชำระ</td><td class="p-3 text-center">⋮</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+                <!-- 3.2 หน้าอัปโหลดรูป (สำหรับพัสดุ) -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-center">3.2 หน้าอัปโหลดรูป (สำหรับพัสดุ)</h3>
+                     <div class="flex bg-white rounded-lg shadow-lg overflow-hidden">
+                        <aside class="w-48 bg-gray-50 p-4 border-r">
+                            <nav class="flex flex-col space-y-2">
+                                <a href="#" class="p-2 rounded hover:bg-red-100">Home</a>
+                                <a href="#" class="p-2 rounded bg-gray-200 font-bold">พัสดุ</a>
+                                <!-- ... other links -->
+                            </nav>
+                        </aside>
+                        <main class="flex-1">
+                             <header class="main-header p-4 flex justify-between items-center"><h3 class="text-xl font-bold">พัสดุ</h3><span>profile</span></header>
+                             <div class="p-6 text-center">
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-10">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    <p class="mt-2">Upload your document</p>
+                                    <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                                </div>
+                                <button class="mt-4 bg-red-600 text-white px-6 py-2 rounded-md font-semibold">Upload</button>
+                             </div>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

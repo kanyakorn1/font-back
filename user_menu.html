@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เมนูหลัก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-200">
+     <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=2070&auto=format&fit=crop" alt="Background" class="w-full h-full object-cover">
+    </div>
+     <div class="relative min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="bg-white/90 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-xl w-full max-w-4xl">
+            <div class="text-center mb-8">
+                <h1 id="welcome-message" class="text-3xl font-bold text-gray-800">ยินดีต้อนรับ</h1>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <!-- Card ค่าห้อง -->
+                <a href="user_bills.html" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition">
+                    <div class="text-red-500 mb-3">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 20.944a11.955 11.955 0 019-2.606 11.955 11.955 0 019 2.606 12.02 12.02 0 00-2.382-9.004z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">ค่าห้อง</h3>
+                </a>
+                <!-- Card จองคิวทำความสะอาด -->
+                <a href="user_cleaning.html" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition">
+                    <div class="text-red-500 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">จองคิวทำความสะอาด</h3>
+                </a>
+                 <!-- Card จองคิวซ่อมแซม -->
+                <a href="user_maintenance1.html" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition">
+                    <div class="text-red-500 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826 3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">จองคิวซ่อมแซม</h3>
+                </a>
+                 <!-- Card ดูพัสดุ -->
+                <a href="user_parcel.html" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl hover:-translate-y-1 transition">
+                    <div class="text-red-500 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-14L4 7m0 10l8 4m-8-4v-2.5a1.5 1.5 0 011.5-1.5h2.5a1.5 1.5 0 011.5 1.5V17m-10-5a1.5 1.5 0 011.5-1.5h2.5a1.5 1.5 0 011.5 1.5V12" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">ดูพัสดุ</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const welcomeMessage = document.getElementById('welcome-message');
+
+            if (user && user.name) {
+                welcomeMessage.textContent = `ยินดีต้อนรับ, คุณ ${user.name}`;
+            } else {
+                // ถ้าไม่มีข้อมูลผู้ใช้ ให้ส่งกลับไปหน้า login
+                window.location.href = '/login';
+            }
+        });
+    </script>
+</body>
+</html>
+

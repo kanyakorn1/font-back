@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลือกตึกหอพัก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-200">
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto-format&fit=crop" alt="Background" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Main Content -->
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/90 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-xl text-center w-full max-w-5xl">
+            <div class="flex items-center justify-center mb-8">
+                <span class="bg-gray-800 text-white text-lg font-bold px-3 py-1 rounded-md mr-4">N1</span>
+                <h1 class="text-4xl font-bold text-gray-800">ตึกหอพัก</h1>
+            </div>
+            
+            <!-- Container สำหรับแสดงตึก -->
+            <div id="building-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 gap-6">
+                <p class="col-span-full text-gray-500">กำลังโหลดข้อมูลตึก...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: เปลี่ยน URL นี้ให้เป็น URL ของ Backend API จริงของคุณ
+        const API_BASE_URL = 'http://127.0.0.1:5000';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchBuildings();
+        });
+
+        async function fetchBuildings() {
+            const gridContainer = document.getElementById('building-grid');
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/buildings`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const buildings = await response.json();
+                
+                gridContainer.innerHTML = ''; // ล้างข้อความ "กำลังโหลด..."
+
+                if (buildings.length === 0) {
+                    gridContainer.innerHTML = '<p class="text-gray-500">ไม่พบข้อมูลตึก</p>';
+                    return;
+                }
+
+                // สร้างการ์ดสำหรับแต่ละตึก
+                buildings.forEach(building => {
+                    const buildingLink = document.createElement('a');
+                    buildingLink.href = `room.html?building=${building.id}`;
+                    buildingLink.className = "bg-white p-4 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col items-center justify-center text-gray-700 font-semibold";
+                    
+                    // ไอคอนรูปตึก (SVG)
+                    const iconSVG = `
+                        <svg class="w-12 h-12 mb-3 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                        </svg>
+                    `;
+                    
+                    buildingLink.innerHTML = `${iconSVG} <span class="text-lg">${building.name}</span>`;
+                    gridContainer.appendChild(buildingLink);
+                });
+
+            } catch (error) {
+                gridContainer.innerHTML = `<p class="text-red-500 col-span-full">เกิดข้อผิดพลาดในการเชื่อมต่อ: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
+

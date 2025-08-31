@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าผู้ดูแลระบบ - Number One</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        .card { transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="bg-gray-800 text-white text-lg font-bold px-3 py-1 rounded-md mr-3">ADMIN</span>
+                <h1 class="text-xl font-bold text-gray-800">แดชบอร์ดผู้ดูแลระบบ</h1>
+            </div>
+            <div>
+                <a href="/login" class="text-gray-600 hover:text-red-500 font-semibold">ออกจากระบบ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <div class="bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">ข้อมูลภาพรวมหอพัก</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="card bg-purple-500 text-white rounded-xl p-6 flex flex-col items-center justify-center shadow-lg">
+                    <div class="text-5xl font-bold mb-2" id="available-rooms">...</div>
+                    <span class="text-lg font-semibold">ห้องว่าง</span>
+                </div>
+
+                <a href="admin_Bill.html" class="card bg-red-500 text-white rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-red-600">
+                    <div class="text-5xl font-bold mb-2" id="unpaid-bills">...</div>
+                    <span class="text-lg font-semibold">ค่าห้องค้างชำระ</span>
+                </a>
+                
+                <a href="admin_Maintenance_Requests.html" class="card bg-yellow-500 text-gray-900 rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-yellow-600">
+                    <div class="text-5xl font-bold mb-2" id="new-maintenance">...</div>
+                    <span class="text-lg font-semibold">แจ้งซ่อมใหม่</span>
+                </a>
+
+                <a href="admin_Manage_Parcels.html" class="card bg-blue-500 text-white rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-blue-600">
+                    <div class="text-5xl font-bold mb-2" id="unclaimed-parcels">...</div>
+                    <span class="text-lg font-semibold">พัสดุที่ยังไม่ถูกรับ</span>
+                </a>
+
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-800 mt-12 mb-6">จัดการระบบ</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <a href="admin_Manage_Rooms.html" class="card bg-gray-200 text-gray-800 rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 2a2 2 0 00-2 2v2a2 2 0 002 2h4a2 2 0 002-2V4a2 2 0 00-2-2h-4zM4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 14a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM12 14a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    <span class="text-xl font-semibold">จัดการห้องพัก</span>
+                </a>
+
+                  <a href="admin_Manage_Cleaning.html" class="card bg-gray-200 text-gray-800 rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                    </svg>
+                    <span class="text-xl font-semibold">ทำความสะอาด</span>
+                </a>
+                
+
+                <a href="admin_Manage_user.html" class="card bg-gray-200 text-gray-800 rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                    </svg>
+                    <span class="text-xl font-semibold">จัดการผู้เช่า</span>
+                </a>
+                
+                <a href="admin_Bill.html" class="card bg-gray-200 text-gray-800 rounded-xl p-6 flex flex-col items-center justify-center shadow-lg hover:bg-gray-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 00-2 0v2.414l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 9.414V7z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-xl font-semibold">สร้างบิลใหม่</span>
+                </a>
+
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:5000';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is an admin. You would need a proper authentication system for this.
+            // For this example, we'll assume the user is an admin if they've been redirected here.
+            fetchDashboardData();
+        });
+
+        async function fetchDashboardData() {
+            try {
+                // Fetch data from various API endpoints
+                const [roomsResponse, billsResponse, maintenanceResponse, parcelsResponse] = await Promise.all([
+                    fetch(`${API_BASE_URL}/api/rooms`),
+                    fetch(`${API_BASE_URL}/api/bills`),
+                    fetch(`${API_BASE_URL}/api/maintenance`),
+                    fetch(`${API_BASE_URL}/api/parcels`)
+                ]);
+
+                const rooms = await roomsResponse.json();
+                const bills = await billsResponse.json();
+                const maintenance = await maintenanceResponse.json();
+                const parcels = await parcelsResponse.json();
+
+                // Calculate counts
+                const totalRooms = rooms.length;
+                const occupiedRooms = rooms.filter(room => room.status === 'occupied').length;
+                const availableRooms = totalRooms - occupiedRooms;
+                const unpaidBills = bills.filter(bill => bill.status === 'unpaid').length;
+                const newMaintenanceRequests = maintenance.filter(req => req.status === 'new').length;
+                const unclaimedParcels = parcels.filter(parcel => parcel.status === 'unclaimed' || parcel.status === 'pending').length;
+
+                // Update the dashboard cards
+                document.getElementById('available-rooms').textContent = availableRooms;
+                document.getElementById('unpaid-bills').textContent = unpaidBills;
+                document.getElementById('new-maintenance').textContent = newMaintenanceRequests;
+                document.getElementById('unclaimed-parcels').textContent = unclaimedParcels;
+
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                // Set card text to an error state or a default value
+                document.getElementById('available-rooms').textContent = 'N/A';
+                document.getElementById('unpaid-bills').textContent = 'N/A';
+                document.getElementById('new-maintenance').textContent = 'N/A';
+                document.getElementById('unclaimed-parcels').textContent = 'N/A';
+            }
+        }
+    </script>
+</body>
+</html>

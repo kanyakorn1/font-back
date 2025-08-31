@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันการจองสำเร็จ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            background-color: #f0f2f5; /*สีพื้นหลังอ่อนๆ*/
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="container mx-auto p-8 max-w-lg">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12 text-center">
+            
+            <div class="flex justify-center mb-6">
+                 <svg class="w-16 h-16 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">จองสำเร็จ!</h1>
+            <p id="confirmation-message" class="text-gray-600 mb-8">
+                การจองห้องของคุณเรียบร้อยแล้ว กรุณารอการติดต่อกลับจากเจ้าหน้าที่เพื่อดำเนินการในขั้นตอนต่อไป
+            </p>
+
+            <a href="Building_Selection.html" class="bg-red-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300 inline-block">
+                กลับสู่หน้าแรก
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ดึงข้อมูลจาก URL (ถ้ามี) เพื่อแสดงข้อความต้อนรับ
+            const urlParams = new URLSearchParams(window.location.search);
+            const tenantName = urlParams.get('name');
+            const roomNumber = urlParams.get('room');
+
+            const messageElement = document.getElementById('confirmation-message');
+            
+            if(tenantName && roomNumber) {
+                messageElement.innerHTML = `คุณ <strong>${tenantName}</strong> ได้ทำการจองห้อง <strong>${roomNumber}</strong> เรียบร้อยแล้ว<br>กรุณารอการติดต่อกลับจากเจ้าหน้าที่`;
+            }
+        });
+    </script>
+</body>
+</html>
